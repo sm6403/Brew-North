@@ -165,6 +165,8 @@ button { font: inherit; color: inherit; }
 .seg button { height: 52px; border: 1px solid var(--line); border-radius: 12px; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; }
 .seg button b { font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.1; }
 .seg button span { font-size: 11px; font-weight: 500; }
+.seg.seg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg.seg2 button b { font-family: var(--body); font-size: 15px; font-weight: 600; }
 .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
 /* calibrate overlay */
@@ -358,6 +360,17 @@ button { font: inherit; color: inherit; }
     <p class="ex js-soon-example"></p>
     <p>A bar you can drink at sooner always comes first, so a longer window only changes things when nothing closer is on.</p>
   </div>
+  <div class="card setcard">
+    <div>
+      <h2>North</h2>
+      <p>Phone compasses read magnetic north, which is about 11° off true north in Reykjavík. True north points the arrow straight at the bar.</p>
+    </div>
+    <div class="seg seg2" role="group" aria-label="Which north the compass uses">
+      <button class="js-north" type="button" data-north="true" aria-pressed="true"><b>True north</b></button>
+      <button class="js-north" type="button" data-north="magnetic" aria-pressed="false"><b>Magnetic north</b></button>
+    </div>
+    <p>Only switch to magnetic if the arrow is always off by about 11° the same way.</p>
+  </div>
   <div class="spacer"></div>
   <p class="fine">Saved on this phone only.</p>
 </section>
@@ -423,7 +436,11 @@ let FAKE_MOW = 3 * 1440 + 17 * 60 + 10;                     // Thursday 17:10; ?
 const WALK_M_PER_MIN = 80;
 const SOON_OPTIONS = [5, 15, 30, 45, 60];                    // "starting soon" window choices, minutes
 const RING_C = 2 * Math.PI * 146;                            // circumference of the countdown ring
-const BUILD = '2026-12-02 b5';   // bump on each push; shown in the debug panel to spot cached copies
+// Phone compasses report magnetic north. Reykjavík's declination (NOAA WMM2025, 64.15N 21.94W,
+// 2 Dec 2026) is -11.01° (west), shrinking by 0.298° a year; true heading = magnetic + declination.
+const DECL_DEG = -11.01, DECL_RATE = 0.298, DECL_EPOCH = Date.UTC(2026, 11, 2);
+const declination = () => DECL_DEG + DECL_RATE * (Date.now() - DECL_EPOCH) / (365.25 * 86400000);
+const BUILD = '2026-12-02 b6';   // bump on each push; shown in the debug panel to spot cached copies
 
 // ---------- helpers ----------
 const $ = (s, root = document) => root.querySelector(s);
@@ -461,7 +478,7 @@ function tickPath(count, skip, r1, r2, c) {
 }
 
 // ---------- settings (per-device, debug only) ----------
-const DEFAULTS = { fakeLoc: false, fakeTime: false, fakeHeadingOn: false, fakeHeading: 250, offset: 0, soonMin: 15 };
+const DEFAULTS = { fakeLoc: false, fakeTime: false, fakeHeadingOn: false, fakeHeading: 250, offset: 0, soonMin: 15, north: 'true' };
 const settings = Object.assign({}, DEFAULTS);
 try { Object.assign(settings, JSON.parse(localStorage.getItem('bn-settings') || '{}')); } catch (e) { /* storage blocked */ }
 const params = new URLSearchParams(location.search);
@@ -583,6 +600,8 @@ function renderSettings() {
   const soon = soonMin(), now = nowMoW();
   $$('.js-soon').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.min) === soon)));
   setText('.js-soon-example', 'Right now (' + fmtHM(now) + '), that means anything starting by ' + fmtHM(now + soon) + '.');
+  const north = settings.north === 'magnetic' ? 'magnetic' : 'true';
+  $$('.js-north').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.north === north)));
 }
 
 function render() {
@@ -741,7 +760,8 @@ function attachOrientation() {
 function currentHeading() {
   if (settings.fakeHeadingOn) return settings.fakeHeading;
   if (S.smooth == null) return null;
-  return (S.smooth + settings.offset + 360) % 360;
+  const decl = settings.north === 'magnetic' ? 0 : declination();
+  return (S.smooth + decl + settings.offset + 720) % 360;
 }
 function approach(cur, target) {
   const d = ((target - cur) % 360 + 540) % 360 - 180;
@@ -829,6 +849,11 @@ $('.js-settings-back').addEventListener('click', () => {
   if (history.state && history.state.bn === 'settings') history.back();
   else { S.settingsOpen = false; render(); }
 });
+$$('.js-north').forEach(btn => btn.addEventListener('click', () => {
+  settings.north = btn.dataset.north;
+  saveSettings();
+  render();
+}));
 $$('.js-soon').forEach(btn => btn.addEventListener('click', () => {
   settings.soonMin = Number(btn.dataset.min);
   saveSettings();
@@ -910,6 +935,7 @@ setInterval(() => {
     'build     ' + BUILD,
     'screen    ' + S.screen + ' / view ' + S.view,
     'heading   raw ' + f1(S.rawHeading) + '  smooth ' + f1(S.smooth) + '  used ' + f1(currentHeading()),
+    'north     ' + (settings.north === 'magnetic' ? 'magnetic (no correction)' : 'true (declination ' + f1(declination()) + '°)'),
     'source    ' + S.headingSrc + (S.compassDenied ? ' (denied)' : '') + (S.noCompass ? ' (none seen)' : ''),
     'accuracy  ' + (acc == null ? 'n/a (Android gives none)' : f1(acc) + '°'),
     'tilt      beta ' + f1(S.beta) + '  gamma ' + f1(S.gamma),

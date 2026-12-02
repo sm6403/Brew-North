@@ -43,6 +43,10 @@ anyway or to the nearest bar in the list, happy hour or not (it doesn't know ope
 The window is 15 minutes unless you change it: tap the sliders button at the top right and pick
 5, 15, 30, 45 or 60 minutes. It is saved on that phone only.
 
+Phone compasses report magnetic north, which in Reykjavík is about 11° west of true north (NOAA WMM2025,
+shrinking about 0.3° a year; the app works out the current value). The app corrects to true north by default;
+settings has a **True north / Magnetic north** switch in case a phone already reports true north.
+
 ## Testing tools
 
 - **Debug panel:** long-press the logo (start screen or header), or open the page with `?debug=1`.
@@ -62,8 +66,9 @@ On a desktop browser, Chrome DevTools › More tools › Sensors can also fake l
 
 1. Stand at Lækjartorg, open the app with real location and time during a happy hour.
 2. Compare the arrow with the bar you can see, and the phone's own Compass app.
-3. Note the "heading raw" value in the debug panel against the Compass app. If it is consistently off
-   by about the same amount, set **Heading offset** to correct it and tell me the number.
+3. Note the "heading used" value in the debug panel against the Compass app (set the Compass app to true north).
+   If the arrow is consistently off by about 11°, try **Magnetic north** in settings. If it is off by some
+   other steady amount, set **Heading offset** to correct it and tell me the number.
 4. Try both iPhone and Android if you can.
 
 ## Adding or fixing a bar
