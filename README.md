@@ -28,6 +28,21 @@ GitHub Pages serves `main` from the repo root, so every push to `main` is live w
 
 Tap **Find happy hour** and allow location and, on iPhone, "Motion & Orientation".
 
+## How it picks a bar
+
+It points at the bar where you could be ordering at the happy hour price soonest: the walk there
+(80 m a minute, straight line) or the wait for happy hour to start, whichever is longer.
+A bar counts if its happy hour is on now or starts within the **starting soon** window, and is skipped if
+it would be over before you got there. A bar that hasn't started yet shows an outlined "Starts 16:00" pill
+and an amber arc round the dial that reads like a clock: with 15 minutes to go it runs from the
+45-minute mark to the top, and shrinks as the start gets closer.
+
+When nothing is on or starting soon, the app shows the next happy hour, with buttons to point you there
+anyway or to the nearest bar in the list, happy hour or not (it doesn't know opening hours).
+
+The window is 15 minutes unless you change it: tap the sliders button at the top right and pick
+5, 15, 30, 45 or 60 minutes. It is saved on that phone only.
+
 ## Testing tools
 
 - **Debug panel:** long-press the logo (start screen or header), or open the page with `?debug=1`.
@@ -38,6 +53,8 @@ Tap **Find happy hour** and allow location and, on iPhone, "Motion & Orientation
 - **Fake heading:** turn the "phone" with a slider (for desktop, which has no compass).
 - **Heading offset:** shift the compass by ±30° if it turns out to read magnetic north instead of true north.
 - `?fake=1` turns on fake location and fake time in one go.
+- `?time=thu1550` fakes that day and time; `?loc=64.1450,-21.9280` fakes that position. Combine them,
+  e.g. `?time=thu1150&fake=1` shows a "starting soon" bar from Lækjartorg.
 
 On a desktop browser, Chrome DevTools › More tools › Sensors can also fake location and orientation.
 

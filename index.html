@@ -85,6 +85,9 @@ button { font: inherit; color: inherit; }
 .backbtn { width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 #beacon .backbtn { border: 2px solid var(--ink); color: var(--ink); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.hdr .chips { flex-wrap: nowrap; align-items: center; gap: 8px; }
+/* With the settings button there is no room for the brand name beside the time chip on a phone; the logo stays. */
+@media (max-width: 420px) { #s-compass .hdr .brand span { display: none; } }
 .chip { font-size: 12px; color: var(--muted); padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
 .chip.warn { color: var(--accent); border-color: var(--accent); }
 
@@ -117,6 +120,8 @@ button { font: inherit; color: inherit; }
 .pillrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .pill { font-size: 13px; font-weight: 600; color: var(--ink); background: var(--accent); border-radius: 999px; padding: 5px 10px; }
 .pill.grey { background: var(--dim); color: var(--text); }
+.pill.soon { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dist .big.here { font-size: 44px; letter-spacing: -0.02em; }
 .pillrow .left { font-size: 13px; color: var(--muted); }
 .card .bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .card .prices { font-size: 15px; }
@@ -127,8 +132,10 @@ button { font: inherit; color: inherit; }
 
 /* beacon view */
 #beacon { position: fixed; top: 0; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; overflow-y: auto; z-index: 5; background: var(--accent); color: var(--ink); display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom)); }
-#beacon .hdr span { font-family: var(--display); font-size: 18px; font-weight: 700; }
+#beacon .hdr span { font-family: var(--display); font-size: 18px; font-weight: 700; white-space: nowrap; }
 #beacon .until { font-size: 14px; font-weight: 500; color: var(--accent-ink); }
+#beacon .until.soon { color: var(--ink); font-weight: 600; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+#beacon .bigd.here { font-size: min(64px, 16vw); letter-spacing: -0.03em; }
 #beacon .arrowzone { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 0; }
 #beacon .arrowbtn { width: min(300px, 74vw, 34svh); height: min(300px, 74vw, 34svh); border: 0; padding: 0; background: transparent; cursor: pointer; }
 #beacon .arrowbtn svg { width: 100%; height: 100%; display: block; }
@@ -147,6 +154,18 @@ button { font: inherit; color: inherit; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .smalldial { width: min(220px, 56vw, 26svh); height: min(220px, 56vw, 26svh); align-self: center; flex-shrink: 0; }
 .dialwrap, .dist, .card, .row, .hdr { flex-shrink: 0; }
+
+/* settings */
+.settitle { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.setcard { gap: 14px; }
+.setcard h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.setcard p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.setcard p.ex { color: var(--text); }
+.seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.seg button { height: 52px; border: 1px solid var(--line); border-radius: 12px; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; }
+.seg button b { font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.1; }
+.seg button span { font-size: 11px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
 /* calibrate overlay */
 #calib { position: fixed; inset: 0; overflow-y: auto; background: var(--ink); z-index: 20; display: none; flex-direction: column; gap: 24px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); }
@@ -211,13 +230,14 @@ button { font: inherit; color: inherit; }
       <span>Brew North</span>
     </div>
     </div>
-    <div class="chips"><span class="chip js-status"></span></div>
+    <div class="chips"><span class="chip js-status"></span><button class="backbtn js-settings" type="button" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button></div>
   </div>
   <div class="chips js-compass-chip-row hidden" style="justify-content:center"><span class="chip warn js-compass-chip"></span></div>
   <div class="dialwrap">
     <button id="dialBtn" class="dialbtn" type="button" aria-label="Switch to big-arrow mode">
       <svg viewBox="0 0 300 300" aria-hidden="true">
         <circle cx="150" cy="150" r="148" fill="#151C20" stroke="#2A333A" stroke-width="1.5"></circle>
+        <circle id="ring" class="hidden" cx="150" cy="150" r="146" fill="none" stroke="#F5A524" stroke-width="4" stroke-linecap="round" transform="rotate(-90 150 150)"></circle>
         <g id="dialRot">
           <path id="ticksMinor" stroke="#3A454D" stroke-width="2"></path>
           <path id="ticksMajor" stroke="#7D8890" stroke-width="2"></path>
@@ -233,10 +253,10 @@ button { font: inherit; color: inherit; }
         </g>
       </svg>
     </button>
-    <span class="hint">Tap the dial for big-arrow mode</span>
+    <span class="hint js-dial-hint">Tap the dial for big-arrow mode</span>
   </div>
   <div class="dist">
-    <div class="big"><span class="js-dist">–</span><small class="js-unit">m</small></div>
+    <div class="big js-bigdist"><span class="js-dist">–</span><small class="js-unit">m</small></div>
     <div class="sub js-walk">Finding your location…</div>
   </div>
   <div class="card">
@@ -271,7 +291,7 @@ button { font: inherit; color: inherit; }
       </button>
       <span class="hint">Tap the arrow to go back to the dial</span>
     </div>
-    <div class="bigd"><span class="js-dist">–</span><small class="js-unit">m</small></div>
+    <div class="bigd js-bigdist"><span class="js-dist">–</span><small class="js-unit">m</small></div>
     <div class="bname js-name"></div>
     <div class="bsub js-bsub"></div>
     <div class="row" style="margin-top:22px">
@@ -288,7 +308,7 @@ button { font: inherit; color: inherit; }
       <button class="backbtn js-back" type="button" aria-label="Back to start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
       <div class="brand debug-hold"><span>Brew North</span></div>
     </div>
-    <div class="chips"><span class="chip js-time"></span></div>
+    <div class="chips"><span class="chip js-time"></span><button class="backbtn js-settings" type="button" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button></div>
   </div>
   <svg class="smalldial" viewBox="0 0 240 240" aria-hidden="true">
     <circle cx="120" cy="120" r="118" fill="none" stroke="#2A333A" stroke-width="2" stroke-dasharray="6 6"></circle>
@@ -312,9 +332,37 @@ button { font: inherit; color: inherit; }
   </div>
   <div class="spacer"></div>
   <button id="anywayBtn" class="btn" type="button">Point me there anyway</button>
+  <button id="nearestBtn" class="btn ghost" type="button">Point me to the nearest bar anyway</button>
 </section>
 
-<!-- 4. Error -->
+<!-- 4. Settings -->
+<section id="s-settings" class="screen" aria-label="Settings">
+  <div class="hdr">
+    <div class="hdr-left">
+      <button class="backbtn js-settings-back" type="button" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <h1 class="settitle">Settings</h1>
+    </div>
+  </div>
+  <div class="card setcard">
+    <div>
+      <h2>Starting soon</h2>
+      <p>Also point me to bars whose happy hour starts within:</p>
+    </div>
+    <div class="seg" role="group" aria-label="Starting soon window">
+      <button class="js-soon" type="button" data-min="5" aria-pressed="false"><b>5</b><span>min</span></button>
+      <button class="js-soon" type="button" data-min="15" aria-pressed="true"><b>15</b><span>min</span></button>
+      <button class="js-soon" type="button" data-min="30" aria-pressed="false"><b>30</b><span>min</span></button>
+      <button class="js-soon" type="button" data-min="45" aria-pressed="false"><b>45</b><span>min</span></button>
+      <button class="js-soon" type="button" data-min="60" aria-pressed="false"><b>60</b><span>min</span></button>
+    </div>
+    <p class="ex js-soon-example"></p>
+    <p>A bar you can drink at sooner always comes first, so a longer window only changes things when nothing closer is on.</p>
+  </div>
+  <div class="spacer"></div>
+  <p class="fine">Saved on this phone only.</p>
+</section>
+
+<!-- 5. Error -->
 <section id="s-error" class="screen" aria-label="Problem">
   <div class="hdr"><div class="brand debug-hold"><span>Brew North</span></div></div>
   <div class="spacer"></div>
@@ -370,10 +418,12 @@ button { font: inherit; color: inherit; }
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DAY_LABEL = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const WEEK = 7 * 1440;
-const FAKE_LOC = { lat: 64.1475, lon: -21.9375, acc: 5 };   // Lækjartorg
-const FAKE_MOW = 3 * 1440 + 17 * 60 + 10;                   // Thursday 17:10
+let FAKE_LOC = { lat: 64.1475, lon: -21.9375, acc: 5 };     // Lækjartorg; ?loc=64.14,-21.93 overrides
+let FAKE_MOW = 3 * 1440 + 17 * 60 + 10;                     // Thursday 17:10; ?time=thu1550 overrides
 const WALK_M_PER_MIN = 80;
-const BUILD = '2026-11-25 b4';   // bump on each push; shown in the debug panel to spot cached copies
+const SOON_OPTIONS = [5, 15, 30, 45, 60];                    // "starting soon" window choices, minutes
+const RING_C = 2 * Math.PI * 146;                            // circumference of the countdown ring
+const BUILD = '2026-12-02 b5';   // bump on each push; shown in the debug panel to spot cached copies
 
 // ---------- helpers ----------
 const $ = (s, root = document) => root.querySelector(s);
@@ -384,8 +434,10 @@ const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m;
 const fmtMoW = m => { m = ((m % WEEK) + WEEK) % WEEK; const d = Math.floor(m / 1440), r = m % 1440; return DAY_LABEL[d] + ' ' + pad(Math.floor(r / 60)) + ':' + pad(r % 60); };
 const fmtDur = min => { const h = Math.floor(min / 60), m = min % 60; return h ? (m ? h + ' h ' + m + ' min' : h + ' h') : m + ' min'; };
 const fmtKr = n => n.toLocaleString('en-US') + ' kr';
-const endLabel = t => (t === '24:00' ? 'midnight' : t);
+const fmtHM = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const endLabel = m => (m % 1440 === 0 ? 'midnight' : fmtHM(m));
 const shortAddr = a => (a || '').split(',')[0];
+const walkMin = g => (g ? Math.max(1, Math.round(g.dist / WALK_M_PER_MIN)) : 0);
 
 function geo(a, b) {
   const R = 6371000, rad = Math.PI / 180;
@@ -409,12 +461,18 @@ function tickPath(count, skip, r1, r2, c) {
 }
 
 // ---------- settings (per-device, debug only) ----------
-const DEFAULTS = { fakeLoc: false, fakeTime: false, fakeHeadingOn: false, fakeHeading: 250, offset: 0 };
+const DEFAULTS = { fakeLoc: false, fakeTime: false, fakeHeadingOn: false, fakeHeading: 250, offset: 0, soonMin: 15 };
 const settings = Object.assign({}, DEFAULTS);
 try { Object.assign(settings, JSON.parse(localStorage.getItem('bn-settings') || '{}')); } catch (e) { /* storage blocked */ }
 const params = new URLSearchParams(location.search);
 if (params.get('fake') === '1') { settings.fakeLoc = true; settings.fakeTime = true; }
+// Test hooks: ?time=thu1550 fakes that day and time, ?loc=64.1450,-21.9280 fakes that position.
+const timeParam = /^(mon|tue|wed|thu|fri|sat|sun)(\d\d)(\d\d)$/.exec(params.get('time') || '');
+if (timeParam) { FAKE_MOW = DAYS.indexOf(timeParam[1]) * 1440 + Number(timeParam[2]) * 60 + Number(timeParam[3]); settings.fakeTime = true; }
+const locParam = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(params.get('loc') || '');
+if (locParam) { FAKE_LOC = { lat: Number(locParam[1]), lon: Number(locParam[2]), acc: 5 }; settings.fakeLoc = true; }
 function saveSettings() { try { localStorage.setItem('bn-settings', JSON.stringify(settings)); } catch (e) { /* ignore */ } }
+const soonMin = () => (SOON_OPTIONS.includes(settings.soonMin) ? settings.soonMin : DEFAULTS.soonMin);
 
 // ---------- state ----------
 const S = {
@@ -423,7 +481,7 @@ const S = {
   rawHeading: null, headingAcc: null, headingSrc: 'none', beta: null, gamma: null, gotAbs: false,
   sx: 0, sy: 0, smooth: null, compassDenied: false, noCompass: false,
   dispDial: 0, dispArrow: 0,
-  skip: 0, view: 'dial', anyway: null, target: null, screen: 'start',
+  skip: 0, view: 'dial', anyway: null, target: null, screen: 'start', settingsOpen: false,
   lowAccSince: 0, calibSnoozeUntil: 0, last: null,
 };
 
@@ -451,24 +509,50 @@ function nowMoW() {
 }
 function currentPos() { return settings.fakeLoc ? FAKE_LOC : S.pos; }
 
+// Where a happy hour really ends: past midnight it is stored as two windows, so follow on into
+// a window that starts the minute this one ends.
+function runEnd(b, end) {
+  for (let i = 0; i < 7; i++) {
+    const nxt = b._win.find(y => y.start === end % WEEK);
+    if (!nxt) break;
+    end += nxt.end - nxt.start;
+  }
+  return end;
+}
+
+// Candidates are bars with happy hour on now, or starting within the "starting soon" window,
+// that will still be on when you walk there. They are ranked by how soon you could be ordering:
+// the walk, or the wait for the start, whichever is longer.
 function compute() {
-  const now = nowMoW(), pos = currentPos();
+  const now = nowMoW(), pos = currentPos(), soon = soonMin();
   const active = [];
   let next = null;
   for (const b of S.bars) {
     const g = pos ? geo(pos, b) : null;
+    const walk = walkMin(g);
+    let best = null;
     for (const x of b._win) {
-      if (x.start <= now && now < x.end) { active.push({ bar: b, g, endLabel: endLabel(x.w.end), left: x.end - now }); break; }
+      const on = x.start <= now && now < x.end;
+      const startsIn = on ? 0 : ((x.start - now) % WEEK + WEEK) % WEEK;
+      if (!on && (startsIn === 0 || startsIn > soon)) continue;
+      const end = runEnd(b, x.end);
+      const endsIn = (on ? x.start - now : startsIn) + (end - x.start);
+      if (walk >= endsIn) continue;   // over before you'd get there
+      const score = Math.max(walk, startsIn);
+      if (!best || score < best.score) {
+        best = { bar: b, g, walk, startsIn, endsIn, score, startLabel: fmtHM(now + startsIn), endLabel: endLabel(end) };
+      }
     }
+    if (best) active.push(best);
     for (const x of b._win) {
       const until = ((x.start - now) % WEEK + WEEK) % WEEK;
       if (until === 0) continue;
       if (!next || until < next.until || (until === next.until && g && next.g && g.dist < next.g.dist)) {
-        next = { bar: b, g, until, startLabel: fmtMoW(x.start), endLabel: endLabel(x.w.end) };
+        next = { bar: b, g, until, startLabel: fmtMoW(x.start), endLabel: endLabel(runEnd(b, x.end)) };
       }
     }
   }
-  active.sort((a, b) => (a.g ? a.g.dist : 0) - (b.g ? b.g.dist : 0));
+  active.sort((a, b) => a.score - b.score || (a.g ? a.g.dist : 0) - (b.g ? b.g.dist : 0));
   return { now, pos, active, next };
 }
 
@@ -495,8 +579,15 @@ function distParts(g) {
   return [String(Math.round(g.dist / 5) * 5), 'm'];
 }
 
+function renderSettings() {
+  const soon = soonMin(), now = nowMoW();
+  $$('.js-soon').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.min) === soon)));
+  setText('.js-soon-example', 'Right now (' + fmtHM(now) + '), that means anything starting by ' + fmtHM(now + soon) + '.');
+}
+
 function render() {
   if (!S.started) { show('start'); return; }
+  if (S.settingsOpen) { renderSettings(); show('settings'); return; }
   if (S.dataError) return showError('Could not load the bar list', 'Check your connection and try again.');
   if (!window.isSecureContext) return showError('Needs a secure page', 'Location and compass only work when the page is opened over https.');
   if (!settings.fakeLoc && S.geoError && S.geoError.code === 1) {
@@ -512,6 +603,7 @@ function render() {
   if (!r.active.length && !S.anyway) {
     S.target = r.next ? { bar: r.next.bar, g: r.next.g } : null;
     show('none');
+    $('#nearestBtn').classList.toggle('hidden', !r.pos || !S.bars.length);
     if (r.next) {
       $('.js-next-card').classList.remove('hidden');
       const sameDaySoon = r.next.until <= 6 * 60 && Math.floor(r.now / 1440) === Math.floor(((r.now + r.next.until) % WEEK) / 1440);
@@ -529,36 +621,68 @@ function render() {
   }
 
   show('compass');
-  let t, pill, left, count;
+  let t, pill, left, count, until, soon = false;
   if (S.anyway) {
     const b = S.anyway.bar;
     t = { bar: b, g: r.pos ? geo(r.pos, b) : null };
-    pill = 'Starts ' + S.anyway.startLabel;
-    left = 'Not on yet';
+    if (S.anyway.nearest) {
+      pill = until = 'No happy hour now';
+      left = 'Next one ' + S.anyway.startLabel;
+    } else {
+      pill = until = 'Starts ' + S.anyway.startLabel;
+      left = 'Not on yet';
+    }
     count = '';
     setText('.js-primary', 'Back');
   } else {
     const i = S.skip % r.active.length;
     t = r.active[i];
-    pill = 'Happy hour until ' + t.endLabel;
-    left = fmtDur(t.left) + ' left';
-    count = (i + 1) + ' of ' + r.active.length + ' open now';
-    setText('.js-primary', r.active.length > 1 ? 'Next nearest' : 'Only one open');
+    soon = t.startsIn > 0;
+    if (soon) {
+      pill = 'Starts ' + t.startLabel + ' · in ' + fmtDur(t.startsIn);
+      until = 'Starts in ' + fmtDur(t.startsIn);
+      const early = t.startsIn - t.walk;
+      left = !t.g ? '' : early > 0 ? "You'll be " + fmtDur(early) + ' early' : 'On by the time you get there';
+    } else {
+      pill = 'Happy hour until ' + t.endLabel;
+      until = 'Until ' + t.endLabel;
+      left = t.g && t.walk >= 3 ? fmtDur(t.endsIn - t.walk) + ' left when you get there' : fmtDur(t.endsIn) + ' left';
+    }
+    count = (i + 1) + ' of ' + r.active.length + ' nearby';
+    setText('.js-primary', r.active.length > 1 ? 'Next nearest' : 'Only one nearby');
   }
   S.target = t;
-  const b = t.bar, [d, unit] = distParts(t.g);
+  const b = t.bar, walk = walkMin(t.g), here = !!t.g && t.g.dist < 30;
+  const [d, unit] = here ? ["You're here", ''] : distParts(t.g);
+  const early = soon ? t.startsIn - walk : 0;
+  if (here && soon) left = 'Grab a seat';
   setText('.js-dist', d);
   setText('.js-unit', unit);
-  setText('.js-walk', t.g ? 'about ' + Math.max(1, Math.round(t.g.dist / WALK_M_PER_MIN)) + ' min walk' : 'Finding your location…');
+  $$('.js-bigdist').forEach(el => el.classList.toggle('here', here));
+  setText('.js-walk', !t.g ? 'Finding your location…'
+    : here ? (soon ? 'Happy hour starts in ' + fmtDur(t.startsIn) : S.anyway ? 'Not on yet' : 'Happy hour until ' + t.endLabel)
+    : 'about ' + walk + ' min walk · there by ' + fmtHM(r.now + walk));
   setText('.js-name', b.googleName || b.name);
   setText('.js-addr', shortAddr(b.googleAddress || b.address));
   setText('.js-count', count);
   setText('.js-pill', pill);
   $('.js-pill').classList.toggle('grey', !!S.anyway);
+  $('.js-pill').classList.toggle('soon', soon);
   setText('.js-left', left);
   setText('.js-prices', priceLine(b));
-  setText('.js-until', S.anyway ? pill : pill.replace('Happy hour until', 'Until'));
-  setText('.js-bsub', priceLine(b) + (t.g ? ' · ' + Math.max(1, Math.round(t.g.dist / WALK_M_PER_MIN)) + ' min walk' : ''));
+  setText('.js-until', until);
+  $('.js-until').classList.toggle('soon', soon);
+  setText('.js-bsub', priceLine(b) + (t.g && !here ? ' · ' + walk + ' min walk' : '') + (early > 0 && !here ? ' · ' + fmtDur(early) + ' early' : ''));
+  // Countdown ring, read like a clock: the arc runs from the minutes-to-go mark (15 min = the
+  // 45-minute position) clockwise to 12 o'clock, and shrinks towards the top as the start nears.
+  const ring = $('#ring');
+  ring.classList.toggle('hidden', !soon);
+  if (soon) {
+    const m = Math.min(60, t.startsIn);
+    ring.setAttribute('stroke-dasharray', (RING_C * m / 60).toFixed(1) + ' ' + RING_C.toFixed(1));
+    ring.setAttribute('transform', 'rotate(' + (-90 - m * 6) + ' 150 150)');
+  }
+  setText('.js-dial-hint', soon ? 'The ring counts down to ' + t.startLabel : 'Tap the dial for big-arrow mode');
   $$('.js-maps').forEach(a => { a.href = mapsUrl(b); });
   $('#beacon').classList.toggle('hidden', S.view !== 'beacon');
 
@@ -678,6 +802,7 @@ $('#startBtn').addEventListener('click', () => {
 
 function goHome() {
   S.started = false;
+  S.settingsOpen = false;
   S.anyway = null;
   S.view = 'dial';
   S.skip = 0;
@@ -689,7 +814,27 @@ $$('.js-back').forEach(btn => btn.addEventListener('click', () => {
   if (history.state && history.state.bn) history.back(); // popstate runs goHome
   else goHome();
 }));
-window.addEventListener('popstate', () => { if (S.started) goHome(); });
+window.addEventListener('popstate', () => {
+  if (S.settingsOpen) { S.settingsOpen = false; render(); return; }
+  if (S.started) goHome();
+});
+
+// ---------- settings ----------
+$$('.js-settings').forEach(btn => btn.addEventListener('click', () => {
+  S.settingsOpen = true;
+  history.pushState({ bn: 'settings' }, '');   // so the phone's back gesture closes settings
+  render();
+}));
+$('.js-settings-back').addEventListener('click', () => {
+  if (history.state && history.state.bn === 'settings') history.back();
+  else { S.settingsOpen = false; render(); }
+});
+$$('.js-soon').forEach(btn => btn.addEventListener('click', () => {
+  settings.soonMin = Number(btn.dataset.min);
+  saveSettings();
+  S.skip = 0;
+  render();
+}));
 
 // ---------- interactions ----------
 $('#dialBtn').addEventListener('click', () => { S.view = 'beacon'; render(); });
@@ -700,6 +845,20 @@ $$('.js-primary').forEach(btn => btn.addEventListener('click', () => {
 }));
 $('#anywayBtn').addEventListener('click', () => {
   if (S.last && S.last.next) { S.anyway = S.last.next; render(); }
+});
+// The closest bar in the list, happy hour or not, with when its next happy hour starts.
+$('#nearestBtn').addEventListener('click', () => {
+  const pos = currentPos();
+  if (!pos || !S.bars.length) return;
+  const now = nowMoW();
+  let best = null;
+  for (const b of S.bars) {
+    const g = geo(pos, b);
+    if (!best || g.dist < best.g.dist) best = { bar: b, g };
+  }
+  const until = Math.min(...best.bar._win.map(x => ((x.start - now) % WEEK + WEEK) % WEEK || WEEK));
+  S.anyway = { bar: best.bar, nearest: true, startLabel: fmtMoW(now + until) };
+  render();
 });
 
 function openCalib() { $('#calib').classList.add('on'); }
@@ -759,7 +918,8 @@ setInterval(() => {
     'time      ' + fmtMoW(nowMoW()) + (settings.fakeTime ? ' (fake)' : ''),
     'target    ' + (t ? (t.bar.googleName || t.bar.name) : '–'),
     'bearing   ' + (t && t.g ? f1(t.g.bearing) + '°  dist ' + Math.round(t.g.dist) + ' m' : '–'),
-    'open now  ' + (S.last ? S.last.active.length : '–') + '  skip ' + S.skip + '  bars ' + S.bars.length,
+    'nearby    ' + (S.last ? S.last.active.length : '–') + ' (soon ' + soonMin() + ' min)  skip ' + S.skip + '  bars ' + S.bars.length,
+    'pick      ' + (t && t.startsIn != null ? 'walk ' + t.walk + '  starts in ' + t.startsIn + '  ends in ' + t.endsIn + '  score ' + t.score : '–'),
   ].join('\n');
 }, 250);
 
