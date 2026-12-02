@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "city": "Reykjavik",
   "timezone": "Atlantic/Reykjavik (UTC+0 all year, no DST)",
-  "compiled": "2026-11-25",
+  "compiled": "2026-12-02",
   "notes": [
     "Times are local 24h 'HH:MM'. An end of '24:00' means midnight.",
     "days uses mon..sun. A bar can have several happyHours windows (e.g. a late happy hour).",
     "lat/lon and googleName/googleAddress/googleStatus come from Google Maps place pages, looked up 2026-11-25. googleStatus is open, temporarily_closed or permanently_closed.",
     "Guide to Iceland prices were converted from USD on that page, so treat them as approximate (priceApprox: true).",
     "verified: false means nobody has checked this against the bar itself yet.",
-    "Where sources disagree, the newer Guide to Iceland value is used and the other is kept in 'conflicts'."
+    "Where sources disagree, Reykjavík Grapevine wins (added 2026-12-02); the value it replaced is kept in 'conflicts'.",
+    "Grapevine prices are in ISK as listed (priceApprox: false unless a price still comes from Guide to Iceland)."
   ],
   "sources": {
     "gti": {
@@ -23,6 +24,12 @@
       "url": "https://visitorsguide.is/list-of-happy-hours",
       "pageUpdated": null,
       "retrieved": "2026-11-25"
+    },
+    "grapevine": {
+      "name": "Reykjavík Grapevine",
+      "url": "https://grapevine.is/happy-hours/",
+      "pageUpdated": "2026-09-10",
+      "retrieved": "2026-12-02"
     }
   },
   "bars": [
@@ -58,7 +65,8 @@
       ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [],
       "verified": false,
@@ -88,16 +96,21 @@
           "end": "19:00"
         }
       ],
-      "beerIsk": 770,
-      "wineIsk": 1150,
-      "priceApprox": true,
-      "deals": [],
+      "beerIsk": 1100,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,400 ISK"
+      ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
-        "vg prices: beer 750, wine 850"
+        "vg prices: beer 750, wine 850",
+        "beer was 770 ISK before Grapevine",
+        "wine was 1150 ISK before Grapevine"
       ],
       "verified": false,
       "googleName": "The English Pub",
@@ -118,23 +131,38 @@
             "tue",
             "wed",
             "thu",
-            "fri",
-            "sat",
             "sun"
           ],
-          "start": "16:00",
-          "end": "19:00"
+          "start": "22:00",
+          "end": "24:00"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "start": "00:00",
+          "end": "01:00"
         }
       ],
-      "beerIsk": 900,
+      "beerIsk": 1100,
       "wineIsk": 900,
       "priceApprox": true,
-      "deals": [],
+      "deals": [
+        "Cocktails 1,500 ISK"
+      ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "happy hour was daily 16:00-19:00 before Grapevine (2026-12-02)",
+        "beer was 900 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Lebowski Bar",
       "googleAddress": "Laugavegur 20a, 101 Reykjavík",
@@ -162,16 +190,19 @@
           "end": "19:00"
         }
       ],
-      "beerIsk": 900,
-      "wineIsk": 900,
-      "priceApprox": true,
+      "beerIsk": 1100,
+      "wineIsk": 1100,
+      "priceApprox": false,
       "deals": [],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
-        "vg prices: beer 850, wine 850"
+        "vg prices: beer 850, wine 850",
+        "beer was 900 ISK before Grapevine",
+        "wine was 900 ISK before Grapevine"
       ],
       "verified": false,
       "googleName": "The Irishman Pub",
@@ -200,15 +231,21 @@
           "end": "18:00"
         }
       ],
-      "beerIsk": 1020,
-      "wineIsk": 1150,
-      "priceApprox": true,
-      "deals": [],
+      "beerIsk": 1190,
+      "wineIsk": 1290,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,990 ISK"
+      ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "beer was 1020 ISK before Grapevine",
+        "wine was 1150 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Sæta Svínið Gastropub",
       "googleAddress": "Hafnarstræti 1-3, 101 Reykjavík",
@@ -236,18 +273,20 @@
           "end": "19:00"
         }
       ],
-      "beerIsk": null,
+      "beerIsk": 1800,
       "wineIsk": null,
       "priceApprox": false,
       "deals": [
-        "Buy one get one free on wine and draft beer",
-        "Thursday specials (amount not stated)"
+        "Draught beer 1,800 ISK"
       ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "older deals: Buy one get one free on wine and draft beer / Thursday specials (amount not stated)"
+      ],
       "verified": false,
       "googleName": "Den Danske Kro (Danska Kráin)",
       "googleAddress": "Ingólfsstræti 3, 101 Reykjavík",
@@ -275,16 +314,19 @@
           "end": "19:00"
         }
       ],
-      "beerIsk": 900,
-      "wineIsk": 900,
-      "priceApprox": true,
+      "beerIsk": 950,
+      "wineIsk": 950,
+      "priceApprox": false,
       "deals": [],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
-        "Shares Laugavegur 20a with Lebowski Bar (confirmed on Google Maps: neighbouring venues)"
+        "Shares Laugavegur 20a with Lebowski Bar (confirmed on Google Maps: neighbouring venues)",
+        "beer was 900 ISK before Grapevine",
+        "wine was 900 ISK before Grapevine"
       ],
       "verified": false,
       "googleName": "Kaldi Bar/Café",
@@ -310,19 +352,23 @@
             "sun"
           ],
           "start": "16:00",
-          "end": "19:00"
+          "end": "20:00"
         }
       ],
-      "beerIsk": null,
-      "wineIsk": null,
+      "beerIsk": 900,
+      "wineIsk": 1500,
       "priceApprox": false,
-      "deals": [],
+      "deals": [
+        "0.5l Beer from 900 ISK"
+      ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
-        "vg: 16:00-20:00"
+        "vg: 16:00-20:00",
+        "happy hour was daily 16:00-19:00 before Grapevine (2026-12-02)"
       ],
       "verified": false,
       "googleName": "Prikið",
@@ -359,7 +405,8 @@
       ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
         "vg: 15:00-18:00"
@@ -387,8 +434,8 @@
             "sat",
             "sun"
           ],
-          "start": "18:00",
-          "end": "20:00"
+          "start": "16:00",
+          "end": "18:00"
         },
         {
           "days": [
@@ -396,28 +443,37 @@
             "tue",
             "wed",
             "thu",
-            "fri",
-            "sat",
             "sun"
           ],
           "start": "20:00",
-          "end": "23:00",
-          "note": "late happy hour"
+          "end": "23:00"
+        },
+        {
+          "days": [
+            "fri",
+            "sat"
+          ],
+          "start": "20:00",
+          "end": "24:00"
         }
       ],
-      "beerIsk": 900,
-      "wineIsk": 1150,
-      "priceApprox": true,
+      "beerIsk": 1100,
+      "wineIsk": 1400,
+      "priceApprox": false,
       "deals": [
-        "Cocktails ~1,680 ISK",
-        "Wine price also covers prosecco"
+        "Cocktails 1,690 ISK"
       ],
       "sources": [
         "gti",
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
-        "vg: 16:00-18:00, beer 950, wine 1,100"
+        "vg: 16:00-18:00, beer 950, wine 1,100",
+        "happy hour was daily 18:00-20:00; daily 20:00-23:00 (late happy hour) before Grapevine (2026-12-02)",
+        "beer was 900 ISK before Grapevine",
+        "wine was 1150 ISK before Grapevine",
+        "older deals: Cocktails ~1,680 ISK / Wine price also covers prosecco"
       ],
       "verified": false,
       "googleName": "SKY Bar",
@@ -473,20 +529,24 @@
             "sat",
             "sun"
           ],
-          "start": "14:00",
+          "start": "12:00",
           "end": "19:00"
         }
       ],
-      "beerIsk": 900,
+      "beerIsk": 1100,
       "wineIsk": 900,
       "priceApprox": true,
       "deals": [
         "Price applies to select beer and wine"
       ],
       "sources": [
-        "gti"
+        "gti",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "happy hour was daily 14:00-19:00 before Grapevine (2026-12-02)",
+        "beer was 900 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Skúli Craft bar",
       "googleAddress": "Aðalstræti 9, 101 Reykjavík",
@@ -514,14 +574,20 @@
           "end": "18:00"
         }
       ],
-      "beerIsk": 900,
-      "wineIsk": 1150,
-      "priceApprox": true,
-      "deals": [],
-      "sources": [
-        "gti"
+      "beerIsk": 990,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,500 ISK"
       ],
-      "conflicts": [],
+      "sources": [
+        "gti",
+        "grapevine"
+      ],
+      "conflicts": [
+        "beer was 900 ISK before Grapevine",
+        "wine was 1150 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Litli Barinn",
       "googleAddress": "Ránargata 4a, 101 Reykjavík",
@@ -545,23 +611,8 @@
             "sat",
             "sun"
           ],
-          "start": "12:00",
-          "end": "20:00",
-          "note": "beer and wine"
-        },
-        {
-          "days": [
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri",
-            "sat",
-            "sun"
-          ],
-          "start": "17:00",
-          "end": "21:00",
-          "note": "cocktails"
+          "start": "16:00",
+          "end": "19:00"
         }
       ],
       "beerIsk": null,
@@ -571,9 +622,12 @@
         "Discounts stated, amounts not given"
       ],
       "sources": [
-        "gti"
+        "gti",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "happy hour was daily 12:00-20:00 (beer and wine); daily 17:00-21:00 (cocktails) before Grapevine (2026-12-02)"
+      ],
       "verified": false,
       "googleName": "22 Bar",
       "googleAddress": "Laugavegur 22, 101 Reykjavík",
@@ -597,20 +651,23 @@
             "sat",
             "sun"
           ],
-          "start": "16:00",
-          "end": "18:00"
+          "start": "12:00",
+          "end": "20:00"
         }
       ],
-      "beerIsk": null,
-      "wineIsk": null,
+      "beerIsk": 1200,
+      "wineIsk": 1200,
       "priceApprox": false,
       "deals": [
         "Discounts on selected cocktails and beer"
       ],
       "sources": [
-        "gti"
+        "gti",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "happy hour was daily 16:00-18:00 before Grapevine (2026-12-02)"
+      ],
       "verified": false,
       "googleName": "ELLÝ",
       "googleAddress": "Laugavegur 12, 101 Reykjavík",
@@ -678,7 +735,8 @@
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [],
       "verified": false,
@@ -704,18 +762,36 @@
             "sat",
             "sun"
           ],
-          "start": "17:00",
-          "end": "19:00"
+          "start": "15:00",
+          "end": "20:00",
+          "note": "Beer"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "23:00",
+          "note": "Cocktails"
         }
       ],
-      "beerIsk": null,
+      "beerIsk": 1050,
       "wineIsk": null,
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "happy hour was daily 17:00-19:00 before Grapevine (2026-12-02)"
+      ],
       "verified": false,
       "googleName": "Kaffibarinn Bar",
       "googleAddress": "Bergstaðastræti 1, 101 Reykjavík",
@@ -850,14 +926,18 @@
           "end": "19:00"
         }
       ],
-      "beerIsk": 1000,
-      "wineIsk": 1200,
+      "beerIsk": 1100,
+      "wineIsk": 1300,
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
-      "conflicts": [],
+      "conflicts": [
+        "beer was 1000 ISK before Grapevine",
+        "wine was 1200 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "American Bar",
       "googleAddress": "Austurstræti 8, 101 Reykjavík",
@@ -890,7 +970,8 @@
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [],
       "verified": false,
@@ -957,14 +1038,20 @@
           "end": "17:00"
         }
       ],
-      "beerIsk": 990,
-      "wineIsk": 1190,
+      "beerIsk": 1190,
+      "wineIsk": 1390,
       "priceApprox": false,
-      "deals": [],
-      "sources": [
-        "vg"
+      "deals": [
+        "Cocktails 1,990 ISK"
       ],
-      "conflicts": [],
+      "sources": [
+        "vg",
+        "grapevine"
+      ],
+      "conflicts": [
+        "beer was 990 ISK before Grapevine",
+        "wine was 1190 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Fjallkonan",
       "googleAddress": "Hafnarstræti 1-3, 101 Reykjavík",
@@ -995,9 +1082,12 @@
       "beerIsk": 990,
       "wineIsk": 1200,
       "priceApprox": false,
-      "deals": [],
+      "deals": [
+        "Cocktails 2,300 ISK"
+      ],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [],
       "verified": false,
@@ -1095,16 +1185,31 @@
           ],
           "start": "15:00",
           "end": "18:00"
+        },
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu"
+          ],
+          "start": "21:30",
+          "end": "23:00"
         }
       ],
-      "beerIsk": null,
-      "wineIsk": null,
+      "beerIsk": 990,
+      "wineIsk": 1250,
       "priceApprox": false,
-      "deals": [],
-      "sources": [
-        "vg"
+      "deals": [
+        "Cocktails 1,900 ISK"
       ],
-      "conflicts": [],
+      "sources": [
+        "vg",
+        "grapevine"
+      ],
+      "conflicts": [
+        "happy hour was daily 15:00-18:00 before Grapevine (2026-12-02)"
+      ],
       "verified": false,
       "googleName": "Slippbarinn",
       "googleAddress": "Mýrargata 2, 101 Reykjavík",
@@ -1202,12 +1307,13 @@
           "end": "18:00"
         }
       ],
-      "beerIsk": null,
-      "wineIsk": null,
+      "beerIsk": 1100,
+      "wineIsk": 1100,
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [
         "vg also lists a third 'Forréttabarinn' entry with no location; assumed a duplicate"
@@ -1239,12 +1345,13 @@
           "end": "18:00"
         }
       ],
-      "beerIsk": null,
-      "wineIsk": null,
+      "beerIsk": 1100,
+      "wineIsk": 1100,
       "priceApprox": false,
       "deals": [],
       "sources": [
-        "vg"
+        "vg",
+        "grapevine"
       ],
       "conflicts": [],
       "verified": false,
@@ -1406,23 +1513,1593 @@
             "tue",
             "wed",
             "thu",
-            "fri"
+            "fri",
+            "sat",
+            "sun"
           ],
-          "start": "14:00",
+          "start": "11:15",
           "end": "17:00"
         }
       ],
-      "beerIsk": 1090,
-      "wineIsk": 1081,
+      "beerIsk": 1190,
+      "wineIsk": 1190,
       "priceApprox": false,
-      "deals": [],
-      "sources": [
-        "vg"
+      "deals": [
+        "Draught beer and house wine 1,190 ISK"
       ],
-      "conflicts": [],
+      "sources": [
+        "vg",
+        "grapevine"
+      ],
+      "conflicts": [
+        "happy hour was mon/tue/wed/thu/fri 14:00-17:00 before Grapevine (2026-12-02)",
+        "beer was 1090 ISK before Grapevine",
+        "wine was 1081 ISK before Grapevine"
+      ],
       "verified": false,
       "googleName": "Indo-Italian Restaurant Reykjavik",
       "googleAddress": "Engjateigur 19, 105 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "hus-mals-menningar",
+      "name": "Hús Máls & Menningar",
+      "address": "Laugavegur 18, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1458558,
+      "lon": -21.9302918,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "12:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Hús máls og menningar",
+      "googleAddress": "Laugavegur 18, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "litli-dubliner",
+      "name": "Litli Dubliner",
+      "address": "Frakkastígur 9, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1450993,
+      "lon": -21.9246262,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "12:00",
+          "end": "21:00"
+        }
+      ],
+      "beerIsk": 1000,
+      "wineIsk": 1350,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,500 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Litli Dubliner",
+      "googleAddress": "Frakkastígur, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "the-dubliner",
+      "name": "The Dubliner",
+      "address": "Naustin 1, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.148565,
+      "lon": -21.9402967,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "12:00",
+          "end": "21:00"
+        }
+      ],
+      "beerIsk": 1000,
+      "wineIsk": 1300,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,990 ISK",
+        "0.5l Beer from 1,000 ISK",
+        "Irish Coffee 1,800 ISK",
+        "Spritz 1,995 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "The Dubliner",
+      "googleAddress": "Naustin 1, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "tonabio",
+      "name": "Tónabíó",
+      "address": "Skipholt 33, 105 Reykjavík",
+      "area": "Close to Downtown",
+      "lat": 64.1404954,
+      "lon": -21.8990233,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "13:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Tónabíó",
+      "googleAddress": "Skipholt 33, 105 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "12-tonar",
+      "name": "12 Tónar",
+      "address": "Skólavörðustígur 15, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1448554,
+      "lon": -21.9307708,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "14:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1100,
+      "wineIsk": 1300,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "12 Tónar",
+      "googleAddress": "Skólavörðustígur 15, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "brass-kitchen-bar",
+      "name": "Brass Kitchen & Bar",
+      "address": "Laugavegur 66-68, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1440168,
+      "lon": -21.9213446,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "14:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Brass Kitchen & Bar",
+      "googleAddress": "Laugavegur 66, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "dillon",
+      "name": "Dillon",
+      "address": "Laugavegur 30, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.145265,
+      "lon": -21.9275039,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "14:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Dillon Whiskey Bar",
+      "googleAddress": "Laugavegur 30, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "vedur",
+      "name": "Veður",
+      "address": "Klapparstígur 33, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1455093,
+      "lon": -21.929231,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "14:00",
+          "end": "19:35"
+        }
+      ],
+      "beerIsk": 950,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Veður",
+      "googleAddress": "Klapparstígur 33, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "gamla-reykjavik",
+      "name": "Gamla Reykjavík",
+      "address": "Austurstræti 14, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1475413,
+      "lon": -21.938816,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [
+        "Discounts on selected beers, cocktails and wines"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Gamla Reykjavík (Old Reykjavik)",
+      "googleAddress": "Austurstræti 14, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "kaffi-vest",
+      "name": "Kaffi Vest",
+      "address": "Melhagi 20-22, 107 Reykjavík",
+      "area": "Close to Downtown",
+      "lat": 64.1440418,
+      "lon": -21.9611658,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Kaffihús Vesturbæjar",
+      "googleAddress": "Melhagi 20, 107 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "kramber",
+      "name": "Kramber",
+      "address": "Skólavörðustígur 12, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1454686,
+      "lon": -21.932203,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Kramber",
+      "googleAddress": "Bergstaðastræti, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "kringlukrain",
+      "name": "Kringlukráin",
+      "address": "Kringlan 4-12, 103 Reykjavík",
+      "area": "Outside Downtown",
+      "lat": 64.1295891,
+      "lon": -21.8970094,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Kringlukráin",
+      "googleAddress": "3. hæð Kringlan, 103 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "loft",
+      "name": "Loft",
+      "address": "Bankastræti 7, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1468107,
+      "lon": -21.9336795,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat"
+          ],
+          "start": "15:00",
+          "end": "19:00"
+        },
+        {
+          "days": [
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "22:00"
+        }
+      ],
+      "beerIsk": 1290,
+      "wineIsk": 1300,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Loft - HI Eco Hostel & Bar",
+      "googleAddress": "Bankastræti 7, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "stukan",
+      "name": "Stúkan",
+      "address": "Hverfisgata 40, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1461205,
+      "lon": -21.9281012,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "15:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1200,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Stúkan Reykjavík Sportbar",
+      "googleAddress": "Hverfisgata 40a, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "bakken",
+      "name": "Bakken",
+      "address": "Frakkastígur 7, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1452418,
+      "lon": -21.9244313,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 790,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [
+        "0.5L Heineken 790 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Bakken Rvk",
+      "googleAddress": "Frakkastígur 7, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "bingo-drinkery",
+      "name": "Bingo Drinkery",
+      "address": "Skólavörðustígur 8, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.145842,
+      "lon": -21.9325409,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1200,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,800 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Bingo Drinkery",
+      "googleAddress": "Skólavörðustígur 8, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "bodega",
+      "name": "Bodega",
+      "address": "Týsgata 8, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1443265,
+      "lon": -21.9314247,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": 1100,
+      "wineIsk": 1300,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Bodega",
+      "googleAddress": "Týsgata 8, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "borgartun-29",
+      "name": "Borgartún 29",
+      "address": "Borgartún 29, 105 Reykjavík",
+      "area": "Close to Downtown",
+      "lat": 64.1463108,
+      "lon": -21.8994154,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Borgartún 29 (address pin, no venue listing)",
+      "googleAddress": "Borgartún 29, 105 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "einstok-bar",
+      "name": "Einstök Bar",
+      "address": "Laugavegur 10, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1460711,
+      "lon": -21.9315983,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Einstök Bar",
+      "googleAddress": "Laugavegur 10, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "gelmir-bar-at-sky-lagoon",
+      "name": "Gelmir Bar at Sky Lagoon",
+      "address": "Vesturvör 44-48, 200 Kópavogur",
+      "area": "Outside Downtown",
+      "lat": 64.1164891,
+      "lon": -21.9462908,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Sky Lagoon",
+      "googleAddress": "Vesturvör 44-48, 200 Kópavogur",
+      "googleStatus": "open"
+    },
+    {
+      "id": "gilligogg",
+      "name": "Gilligogg",
+      "address": "Austurstræti 12a, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1475719,
+      "lon": -21.9390415,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1300,
+      "wineIsk": 1500,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,200 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "GILLIGOGG",
+      "googleAddress": "Austurstræti 12a, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "hard-rock-cafe",
+      "name": "Hard Rock Café",
+      "address": "Lækjargata 2a, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1470502,
+      "lon": -21.9370772,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Hard Rock Cafe Reykjavik",
+      "googleAddress": "Lækjargata 2A, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "hilton-reykjavik-nordica",
+      "name": "Hilton Reykjavík Nordica",
+      "address": "Suðurlandsbraut 2, 108 Reykjavík",
+      "area": "Outside Downtown",
+      "lat": 64.139832,
+      "lon": -21.888804,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Hilton Reykjavik",
+      "googleAddress": "Suðurlandsbraut 2, 108 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "hotel-holt-bar",
+      "name": "Hotel Holt Bar",
+      "address": "Bergstaðastræti 37, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1427736,
+      "lon": -21.9351803,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Hotel Holt- The Art Hotel",
+      "googleAddress": "Bergstaðastræti 37, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "jungle-cocktail-bar",
+      "name": "Jungle Cocktail Bar",
+      "address": "Austurstræti 9, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1478023,
+      "lon": -21.9393087,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1200,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,400 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Jungle Cocktail Bar",
+      "googleAddress": "Austurstræti 9, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "port-9",
+      "name": "Port 9",
+      "address": "Veghúsastígur 9a, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1463843,
+      "lon": -21.9264579,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Port 9",
+      "googleAddress": "Veghúsastígur 9a, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "rontgen",
+      "name": "Röntgen",
+      "address": "Hverfisgata 12, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1470857,
+      "lon": -21.9327428,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ],
+      "beerIsk": 1000,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Röntgen Bar",
+      "googleAddress": "Hverfisgata 12, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "sand-bar",
+      "name": "Sand Bar",
+      "address": "Laugavegur 34, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.145088,
+      "lon": -21.9266389,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Sand Lounge",
+      "googleAddress": "Laugavegur 34, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "snooker-pool",
+      "name": "Snooker & Pool",
+      "address": "Lágmúli 5, 108 Reykjavík",
+      "area": "Outside Downtown",
+      "lat": 64.138945,
+      "lon": -21.8905405,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Snooker & Pool",
+      "googleAddress": "Lágmúli, 108 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "snorrabar",
+      "name": "Snorrabar",
+      "address": "Snorrabraut 56, 105 Reykjavík",
+      "area": "Close to Downtown",
+      "lat": 64.1404142,
+      "lon": -21.9196024,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "20:00"
+        }
+      ],
+      "beerIsk": 1100,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,100 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Snorrabar",
+      "googleAddress": "Snorrabraut 56, 105 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "studentakjallarinn",
+      "name": "Stúdentakjallarinn",
+      "address": "Sæmundargata 4, 102 Reykjavík",
+      "area": "Close to Downtown",
+      "lat": 64.1398773,
+      "lon": -21.950068,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 950,
+      "wineIsk": 1190,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Stúdentakjallarinn",
+      "googleAddress": "Háskólatorg, Sæmundargata, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "the-laundromat-cafe",
+      "name": "The Laundromat Café",
+      "address": "Austurstræti 9, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1478468,
+      "lon": -21.9394759,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": 1199,
+      "wineIsk": 1199,
+      "priceApprox": false,
+      "deals": [
+        "Beer and wine from 1,199 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "The Laundromat Cafe",
+      "googleAddress": "Austurstræti 9, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "tipsy",
+      "name": "Tipsý",
+      "address": "Hafnarstræti 1-3, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1483664,
+      "lon": -21.9404617,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,700 ISK",
+        "From 1,695 ISK",
+        "50% off select cocktails"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Tipsý Bar & Lounge",
+      "googleAddress": "Hafnarstræti 1-3, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "uppi",
+      "name": "Uppi",
+      "address": "Aðalstræti 12, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.147721,
+      "lon": -21.9421887,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1200,
+      "wineIsk": 1600,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 1,990 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Uppi wine bar, Restaurant and Lounge",
+      "googleAddress": "Aðalstræti 12, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "en",
+      "name": "ĒN",
+      "address": "Pósthússtræti 17, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1465314,
+      "lon": -21.9387521,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1500,
+      "wineIsk": 1500,
+      "priceApprox": false,
+      "deals": [
+        "Sake 1,800 ISK",
+        "Chūhai 2,200 ISK",
+        "Complimentary bar snack with any drinks order"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "ĒN",
+      "googleAddress": "Pósthússtræti 17, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "la-barceloneta",
+      "name": "La Barceloneta",
+      "address": "Templarasund 3, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1463,
+      "lon": -21.939875,
+      "happyHours": [
+        {
+          "days": [
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "16:30",
+          "end": "18:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "La Barceloneta",
+      "googleAddress": "Templarasund 3, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "bio-paradis",
+      "name": "Bíó Paradís",
+      "address": "Hverfisgata 54, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1456725,
+      "lon": -21.9260091,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1100,
+      "wineIsk": 1200,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Bíó Paradís",
+      "googleAddress": "Hverfisgata 54, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "hotel-leifur-eiriksson",
+      "name": "Hótel Leifur Eiríksson",
+      "address": "Skólavörðustígur 45, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1427583,
+      "lon": -21.9275944,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Hotel Leifur Eiríksson",
+      "googleAddress": "Skólavörðustígur 45, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "nina",
+      "name": "Nína",
+      "address": "Hverfisgata 20, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1466693,
+      "lon": -21.9312055,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1090,
+      "wineIsk": 1390,
+      "priceApprox": false,
+      "deals": [
+        "Spritzes 1,790 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Nína Bar",
+      "googleAddress": "Hverfisgata 20, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "osteria-bari",
+      "name": "Osteria (Bari)",
+      "address": "Hafnarstræti 9, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1482248,
+      "lon": -21.9390964,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        },
+        {
+          "days": [
+            "tue",
+            "wed",
+            "thu"
+          ],
+          "start": "21:00",
+          "end": "23:00"
+        },
+        {
+          "days": [
+            "fri",
+            "sat"
+          ],
+          "start": "22:00",
+          "end": "24:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Bari",
+      "googleAddress": "Hafnarstræti 9, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "vinstukan-tiu-sopar",
+      "name": "Vínstúkan Tíu Sopar",
+      "address": "Laugavegur 27, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1455684,
+      "lon": -21.9283697,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": null,
+      "wineIsk": null,
+      "priceApprox": false,
+      "deals": [
+        "Buy one wine bottle, get two courses (any price)"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Vínstúkan Tíu sopar",
+      "googleAddress": "Laugavegur 27, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "address": "Ingólfsstræti 8, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1461523,
+      "lon": -21.9342913,
+      "happyHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "sun"
+          ],
+          "start": "18:00",
+          "end": "19:00"
+        },
+        {
+          "days": [
+            "fri",
+            "sat"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ],
+      "beerIsk": 1200,
+      "wineIsk": 1300,
+      "priceApprox": false,
+      "deals": [
+        "Cocktails 2,400 ISK"
+      ],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Daisy Cocktail Bar",
+      "googleAddress": "Ingólfsstræti 8, 101 Reykjavík",
+      "googleStatus": "open"
+    },
+    {
+      "id": "kaffibrennslan",
+      "name": "Kaffibrennslan",
+      "address": "Laugavegur 21, 101 Reykjavík",
+      "area": "Downtown",
+      "lat": 64.1458177,
+      "lon": -21.9293151,
+      "happyHours": [
+        {
+          "days": [
+            "thu"
+          ],
+          "start": "16:00",
+          "end": "23:00"
+        }
+      ],
+      "beerIsk": 900,
+      "wineIsk": 950,
+      "priceApprox": false,
+      "deals": [],
+      "sources": [
+        "grapevine"
+      ],
+      "conflicts": [],
+      "verified": false,
+      "googleName": "Kaffibrennslan",
+      "googleAddress": "Laugavegur 21, 101 Reykjavík",
       "googleStatus": "open"
     }
   ],
@@ -1434,7 +3111,7 @@
     },
     {
       "id": "public-house",
-      "reason": "temporarily closed on Google Maps (2026-11-25)"
+      "reason": "temporarily closed on Google Maps (checked 2026-11-25 and 2026-12-02; still listed on Grapevine)"
     },
     {
       "id": "hressingarskalinn",
